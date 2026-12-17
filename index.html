@@ -251,7 +251,7 @@
         </p>
       </div>
 
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-5 items-start lg:items-stretch relative lg:h-[calc(100vh-5rem)] lg:min-h-[540px]">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-5 items-start lg:items-stretch relative lg:h-[min(calc(100vh-5rem),800px)] lg:min-h-[540px]">
 
         <!-- ================================================================= -->
         <!-- COLUNA ESQUERDA: BANCADA VISUAL INTERATIVA (5 COLS)               -->
@@ -323,16 +323,16 @@
             <!-- Palco SVG de Alta Definição -->
             <div
               id="workbenchStage"
-              class="workbench-linho relative overflow-hidden flex items-center justify-center p-4 sm:p-6 h-[230px] sm:h-[320px] lg:h-auto lg:flex-1 lg:min-h-0 lg:pl-[430px] lg:pr-[290px] transition-colors duration-300"
+              class="workbench-linho relative overflow-hidden flex items-center justify-center p-4 sm:p-6 h-[230px] sm:h-[320px] lg:h-auto lg:flex-1 lg:min-h-0 lg:pl-[360px] xl:pl-[420px] xl:pr-[280px] transition-colors duration-300"
             >
               <!-- Subtle watermark stamp -->
               <span class="hidden sm:block absolute top-3.5 left-4 text-[10px] uppercase tracking-[0.22em] text-coffee/35 font-semibold pointer-events-none select-none">
                 Children Artesanato &bull; Prévia Realista
               </span>
 
-              <button type="button" id="refPip" class="hidden absolute top-3 right-3 lg:right-[290px] z-10 w-16 sm:w-20 rounded-xl overflow-hidden border-2 border-white shadow-lg" title="Sua foto de referência — toque para ver ampliada"><img id="refPipImg" class="w-full aspect-square object-cover" alt="Sua referência" /><span class="block text-[9px] font-semibold bg-white text-coffee py-0.5">Sua foto</span></button>
+              <button type="button" id="refPip" class="hidden absolute top-3 right-3 xl:right-[280px] z-10 w-16 sm:w-20 rounded-xl overflow-hidden border-2 border-white shadow-lg" title="Sua foto de referência — toque para ver ampliada"><img id="refPipImg" class="w-full aspect-square object-cover" alt="Sua referência" /><span class="block text-[9px] font-semibold bg-white text-coffee py-0.5">Sua foto</span></button>
 
-              <aside id="summaryPanel" class="hidden lg:block absolute right-3 top-3 bottom-14 w-[264px] z-30 overflow-y-auto rounded-3xl bg-white/85 backdrop-blur-md border border-white/70 shadow-boutique p-3" style="scrollbar-width:thin">
+              <aside id="summaryPanel" class="hidden xl:block absolute right-3 top-3 max-h-[calc(100%-4.5rem)] w-[250px] z-30 overflow-y-auto rounded-3xl bg-white/85 backdrop-blur-md border border-white/70 shadow-boutique p-3" style="scrollbar-width:thin">
                 <h4 class="font-serif-title text-lg font-bold text-coffee px-2 mb-1">Sua peça</h4>
                 <p class="text-[10px] text-coffeeLight px-2 mb-2">Toque num item para trocá-lo.</p>
                 <div id="summaryList" class="space-y-0.5"></div>
@@ -350,9 +350,9 @@
                 ></svg>
               </div>
 
-              <div class="absolute bottom-2.5 left-2.5 lg:left-[430px] z-20 flex items-center gap-2"><div class="inline-flex rounded-full bg-white/90 border border-borderSoft shadow-sm p-0.5 text-[11px] font-semibold"><button type="button" id="viewRealBtn" class="px-3 py-1 rounded-full">Vida real</button><button type="button" id="viewDrawBtn" class="px-3 py-1 rounded-full">Desenho</button></div><span id="realCaption" class="hidden sm:block max-w-[230px] text-[10px] leading-tight text-coffeeLight bg-white/80 rounded-lg px-2 py-1">Vida real: cor das contas, do fio e dos metais. O desenho do crucifixo aparece no modo Desenho.</span></div>
+              <div class="absolute bottom-2.5 left-2.5 lg:left-[360px] xl:left-[420px] z-20 flex items-center gap-2"><div class="inline-flex rounded-full bg-white/90 border border-borderSoft shadow-sm p-0.5 text-[11px] font-semibold"><button type="button" id="viewRealBtn" class="px-3 py-1 rounded-full">Vida real</button><button type="button" id="viewDrawBtn" class="px-3 py-1 rounded-full">Desenho</button></div><span id="realCaption" class="hidden sm:block max-w-[230px] text-[10px] leading-tight text-coffeeLight bg-white/80 rounded-lg px-2 py-1">Vida real: cor das contas, do fio e dos metais. O desenho do crucifixo aparece no modo Desenho.</span></div>
 
-              <div id="referenceStageView" class="hidden absolute inset-3 lg:left-[430px] lg:right-[290px] z-10 rounded-2xl overflow-hidden border border-white/80 shadow-boutique bg-black/10">
+              <div id="referenceStageView" class="hidden absolute inset-3 lg:left-[360px] xl:left-[420px] xl:right-[280px] z-10 rounded-2xl overflow-hidden border border-white/80 shadow-boutique bg-black/10">
                 <img id="stageReferenceImage" class="hidden w-full h-full object-contain bg-white" alt="Sua foto de referência" />
                 <label id="refEmpty" class="absolute inset-0 flex flex-col items-center justify-center gap-2 bg-white/90 text-center px-6 cursor-pointer"><span class="text-3xl text-goldDark">＋</span><span class="text-sm font-bold text-coffee">Envie uma foto de referência</span><span class="text-[11px] text-coffeeLight">Do celular ou computador. Vamos simular as cores na montagem.</span><input type="file" accept="image/png,image/jpeg,image/webp" class="sr-only" data-ref-input /></label>
                 <span class="absolute left-3 bottom-3 px-3 py-1.5 rounded-full bg-white/90 text-[10px] font-semibold text-coffee shadow-sm">Sua foto de referência</span>
@@ -392,7 +392,7 @@
         <!-- ================================================================= -->
         <!-- COLUNA DIREITA: PAINEL DE PERSONALIZAÇÃO DETALHADO (7 COLS)       -->
         <!-- ================================================================= -->
-        <div id="studioPanel" class="lg:col-span-12 space-y-5 lg:space-y-0 lg:absolute lg:left-3 lg:top-[68px] lg:bottom-3 lg:w-[410px] lg:z-40 lg:overflow-y-auto lg:rounded-3xl lg:bg-white/85 lg:backdrop-blur-md lg:border lg:border-white/70 lg:shadow-boutique lg:p-3" style="scrollbar-width:thin">
+        <div id="studioPanel" class="lg:col-span-12 space-y-5 lg:space-y-0 lg:absolute lg:left-3 lg:top-[68px] lg:max-h-[calc(100%-80px)] lg:w-[340px] xl:w-[400px] lg:z-40 lg:overflow-y-auto lg:rounded-3xl lg:bg-white/85 lg:backdrop-blur-md lg:border lg:border-white/70 lg:shadow-boutique lg:p-3" style="scrollbar-width:thin">
 
           <!-- 1. Formato da Peça -->
           <div class="bg-white rounded-3xl border border-borderSoft p-5 sm:p-6 shadow-card">
@@ -702,7 +702,7 @@
     /**
      * CONFIGURAÇÃO DE CONTATO (Substitua pelo número oficial de WhatsApp da loja)
      */
-    const AI_DEFAULT = ""; // endereço do serviço de IA (Worker separado); também pode ser definido na Área do ateliê
+    const AI_DEFAULT = "https://snowy-cell-d6bf.juan-desouza.workers.dev"; // endereço do serviço de IA (Worker separado); também pode ser definido na Área do ateliê
     let AI_ENDPOINT = AI_DEFAULT;
     let WHATSAPP_NUMBER = "5511999999999";
     const WHATSAPP_PLACEHOLDER = "5511999999999";
