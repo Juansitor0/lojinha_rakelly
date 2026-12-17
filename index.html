@@ -388,7 +388,6 @@
               </div>
             </div>
           </div>
-        </div>
 
         <!-- ================================================================= -->
         <!-- COLUNA DIREITA: PAINEL DE PERSONALIZAÇÃO DETALHADO (7 COLS)       -->
@@ -703,7 +702,8 @@
     /**
      * CONFIGURAÇÃO DE CONTATO (Substitua pelo número oficial de WhatsApp da loja)
      */
-    let AI_ENDPOINT = "";
+    const AI_DEFAULT = ""; // endereço do serviço de IA (Worker separado); também pode ser definido na Área do ateliê
+    let AI_ENDPOINT = AI_DEFAULT;
     let WHATSAPP_NUMBER = "5511999999999";
     const WHATSAPP_PLACEHOLDER = "5511999999999";
 
@@ -2338,6 +2338,7 @@ const REAL_CLS = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAyAAAAMgCAAAAAD+
           document.getElementById('stageReferenceImage').src = reader.result; document.getElementById('stageReferenceImage').classList.remove('hidden'); document.getElementById('refEmpty').classList.add('hidden');
           document.getElementById('refPipImg').src = reader.result; document.getElementById('refPip').classList.remove('hidden');
           runPhotoSim(reader.result);
+          if (typeof setReferenceView === 'function') setReferenceView(false);
           document.getElementById('uploadedReferencePreview').classList.remove('hidden');
           document.getElementById('clearReferenceFileBtn').classList.remove('hidden');
           document.getElementById('referenceFileLabel').textContent = file.name;
@@ -2586,7 +2587,7 @@ function dlg({ title, msg, input, ok = 'OK', cancel }) {
 }
 const dlgAlert = m => dlg({ title: 'Aviso', msg: m });
 function applyAD() {
-  AI_ENDPOINT = (AD.ai && AD.ai.endpoint) || '';
+  AI_ENDPOINT = (AD.ai && AD.ai.off) ? '' : ((AD.ai && AD.ai.endpoint) || AI_DEFAULT);
   const wa = String((AD.contact && AD.contact.whatsapp) || '').replace(/\D/g, ''); if (wa.length >= 10) WHATSAPP_NUMBER = wa;
   Object.entries(LISTS).forEach(([k, v]) => {
     const keep = ORIG[k].filter(o => !AD.hidden[k + ':' + o.id]);
@@ -2715,7 +2716,7 @@ function admClick(e) {
   else if (a === 'delOpt') { const k = ui.list; AD.custom[k] = (AD.custom[k] || []).filter(o => o.id !== v); saveAD(); applyAD(); refreshSite(); admRender(); }
   else if (a === 'renOpt') { dlg({ title: 'Renomear', msg: 'Novo nome para este tipo:', input: 'text', cancel: 1, ok: 'Salvar' }).then(n => { if (n && clean(n)) { AD.rename = AD.rename || {}; AD.rename[v] = clean(n); saveAD(); applyAD(); refreshSite(); admRender(); } }); }
   else if (a === 'saveWa') { const w = el('waInput').value.replace(/\D/g, ''); if (w.length < 10) { dlgAlert('Informe o número completo, com país e DDD (ex.: 5584999999999).'); return; } AD.contact = { whatsapp: w }; saveAD(); applyAD(); dlgAlert('WhatsApp salvo. Para os clientes verem, baixe o catalogo.json e publique.'); }
-  else if (a === 'saveAi') { const u = el('aiInput').value.trim(); if (u && !/^https:\/\//.test(u)) { dlgAlert('O endereço precisa começar com https://'); return; } AD.ai = { endpoint: u }; saveAD(); applyAD(); dlgAlert(u ? 'IA ligada. Baixe o catalogo.json e publique para valer para os clientes.' : 'IA desligada.'); }
+  else if (a === 'saveAi') { const u = el('aiInput').value.trim(); if (u && !/^https:\/\//.test(u)) { dlgAlert('O endereço precisa começar com https://'); return; } AD.ai = { endpoint: u, off: !u }; saveAD(); applyAD(); dlgAlert(u ? 'IA ligada. Baixe o catalogo.json e publique para valer para os clientes.' : 'IA desligada.'); }
   else if (a === 'savePin') { const p = el('newPin').value.trim(); if (p) { AD.pin = p; saveAD(); dlgAlert('PIN atualizado.'); } }
   else if (a === 'export') { const d = { showPrices: AD.showPrices, models: AD.models, custom: AD.custom, hidden: AD.hidden, rename: AD.rename, contact: AD.contact, ai: AD.ai }; const u = URL.createObjectURL(new Blob([JSON.stringify(d)], { type: 'application/json' })); const l = document.createElement('a'); l.href = u; l.download = 'catalogo.json'; l.click(); }
   else if (a === 'reset') { dlg({ title: 'Restaurar', msg: 'Voltar ao catálogo e aos tipos originais?', cancel: 1, ok: 'Restaurar' }).then(ok => { if (ok) { AD = { pin: AD.pin, showPrices: false, models: JSON.parse(JSON.stringify(PRESET_ORIG)), custom: {}, hidden: {}, rename: {} }; saveAD(); applyAD(); refreshSite(); admRender(); } }); }
