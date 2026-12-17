@@ -4,6 +4,13 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Children Artesanato | Ateliê de Terços Artesanais Sob Encomenda</title>
+  <meta name="description" content="Monte seu terço artesanal personalizado: escolha contas, cordão, metais, entremeio e nome gravado, veja a prévia em vida real e peça seu orçamento pelo WhatsApp." />
+  <meta name="theme-color" content="#B68D40" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="pt_BR" />
+  <meta property="og:title" content="Children Artesanato | Monte seu terço artesanal" />
+  <meta property="og:description" content="Personalize contas, cordão, metais, entremeio e nome. Veja em vida real e solicite seu orçamento." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%93%BF%3C/text%3E%3C/svg%3E" />
 
   <!-- Google Fonts: Cormorant Garamond & Plus Jakarta Sans -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -103,6 +110,13 @@
     input[type='range'].studio-range { accent-color: #B68D40; }
 
   </style>
+<style>
+@media (min-width:1024px){
+  #studioPanel > div:not(#stepNav){background:transparent!important;border:0!important;box-shadow:none!important;border-radius:0!important;padding:6px 8px 14px!important}
+  #studioPanel h3{font-size:1.15rem!important;line-height:1.3!important}
+  #studioPanel > div > p{font-size:11px!important}
+}
+</style>
 </head>
 <body class="antialiased selection:bg-gold/20 selection:text-coffee">
 
@@ -237,12 +251,12 @@
         </p>
       </div>
 
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-5 items-start lg:items-stretch lg:h-[calc(100vh-5rem)] lg:min-h-[540px]">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-5 items-start lg:items-stretch relative lg:h-[calc(100vh-5rem)] lg:min-h-[540px]">
 
         <!-- ================================================================= -->
         <!-- COLUNA ESQUERDA: BANCADA VISUAL INTERATIVA (5 COLS)               -->
         <!-- ================================================================= -->
-        <div class="lg:col-span-6 sticky top-16 lg:static lg:h-full lg:min-h-0 z-30 -mx-4 px-4 pt-2 pb-2 sm:mx-0 sm:px-0 bg-cream/95 lg:bg-transparent backdrop-blur-sm lg:backdrop-blur-none">
+        <div class="lg:col-span-12 sticky top-16 lg:static lg:h-full lg:min-h-0 z-30 -mx-4 px-4 pt-2 pb-2 sm:mx-0 sm:px-0 bg-cream/95 lg:bg-transparent backdrop-blur-sm lg:backdrop-blur-none">
           <div class="bg-white rounded-[28px] border border-borderSoft shadow-boutique overflow-hidden lg:h-full lg:flex lg:flex-col">
 
             <!-- Toolbar Superior: Fundo da Bancada & Zoom -->
@@ -309,14 +323,21 @@
             <!-- Palco SVG de Alta Definição -->
             <div
               id="workbenchStage"
-              class="workbench-linho relative overflow-hidden flex items-center justify-center p-4 sm:p-6 h-[230px] sm:h-[320px] lg:h-auto lg:flex-1 lg:min-h-0 transition-colors duration-300"
+              class="workbench-linho relative overflow-hidden flex items-center justify-center p-4 sm:p-6 h-[230px] sm:h-[320px] lg:h-auto lg:flex-1 lg:min-h-0 lg:pl-[430px] lg:pr-[290px] transition-colors duration-300"
             >
               <!-- Subtle watermark stamp -->
               <span class="hidden sm:block absolute top-3.5 left-4 text-[10px] uppercase tracking-[0.22em] text-coffee/35 font-semibold pointer-events-none select-none">
                 Children Artesanato &bull; Prévia Realista
               </span>
 
-              <button type="button" id="refPip" class="hidden absolute top-3 right-3 z-10 w-16 sm:w-20 rounded-xl overflow-hidden border-2 border-white shadow-lg" title="Sua foto de referência — toque para ver ampliada"><img id="refPipImg" class="w-full aspect-square object-cover" alt="Sua referência" /><span class="block text-[9px] font-semibold bg-white text-coffee py-0.5">Sua foto</span></button>
+              <button type="button" id="refPip" class="hidden absolute top-3 right-3 lg:right-[290px] z-10 w-16 sm:w-20 rounded-xl overflow-hidden border-2 border-white shadow-lg" title="Sua foto de referência — toque para ver ampliada"><img id="refPipImg" class="w-full aspect-square object-cover" alt="Sua referência" /><span class="block text-[9px] font-semibold bg-white text-coffee py-0.5">Sua foto</span></button>
+
+              <aside id="summaryPanel" class="hidden lg:block absolute right-3 top-3 bottom-14 w-[264px] z-30 overflow-y-auto rounded-3xl bg-white/85 backdrop-blur-md border border-white/70 shadow-boutique p-3" style="scrollbar-width:thin">
+                <h4 class="font-serif-title text-lg font-bold text-coffee px-2 mb-1">Sua peça</h4>
+                <p class="text-[10px] text-coffeeLight px-2 mb-2">Toque num item para trocá-lo.</p>
+                <div id="summaryList" class="space-y-0.5"></div>
+                <button type="button" id="summaryGoSend" class="mt-3 w-full py-2.5 rounded-full bg-gold hover:bg-goldDark text-white text-xs font-bold shadow-sm">Finalizar e enviar →</button>
+              </aside>
 
               <div id="rosaryZoomContainer" class="stage-transition h-full max-w-full mx-auto flex items-center justify-center">
                 <canvas id="realCanvas" width="520" height="720" class="hidden h-full w-auto max-w-full select-none" style="filter: drop-shadow(5px 9px 7px rgba(44,34,30,.30)); aspect-ratio:520/720" aria-label="Prévia em vida real"></canvas>
@@ -329,9 +350,9 @@
                 ></svg>
               </div>
 
-              <div class="absolute bottom-2.5 left-2.5 z-20 flex items-center gap-2"><div class="inline-flex rounded-full bg-white/90 border border-borderSoft shadow-sm p-0.5 text-[11px] font-semibold"><button type="button" id="viewRealBtn" class="px-3 py-1 rounded-full">Vida real</button><button type="button" id="viewDrawBtn" class="px-3 py-1 rounded-full">Desenho</button></div><span id="realCaption" class="hidden sm:block max-w-[230px] text-[10px] leading-tight text-coffeeLight bg-white/80 rounded-lg px-2 py-1">Vida real: cor das contas, do fio e dos metais. O desenho do crucifixo aparece no modo Desenho.</span></div>
+              <div class="absolute bottom-2.5 left-2.5 lg:left-[430px] z-20 flex items-center gap-2"><div class="inline-flex rounded-full bg-white/90 border border-borderSoft shadow-sm p-0.5 text-[11px] font-semibold"><button type="button" id="viewRealBtn" class="px-3 py-1 rounded-full">Vida real</button><button type="button" id="viewDrawBtn" class="px-3 py-1 rounded-full">Desenho</button></div><span id="realCaption" class="hidden sm:block max-w-[230px] text-[10px] leading-tight text-coffeeLight bg-white/80 rounded-lg px-2 py-1">Vida real: cor das contas, do fio e dos metais. O desenho do crucifixo aparece no modo Desenho.</span></div>
 
-              <div id="referenceStageView" class="hidden absolute inset-3 z-10 rounded-2xl overflow-hidden border border-white/80 shadow-boutique bg-black/10">
+              <div id="referenceStageView" class="hidden absolute inset-3 lg:left-[430px] lg:right-[290px] z-10 rounded-2xl overflow-hidden border border-white/80 shadow-boutique bg-black/10">
                 <img id="stageReferenceImage" class="hidden w-full h-full object-contain bg-white" alt="Sua foto de referência" />
                 <label id="refEmpty" class="absolute inset-0 flex flex-col items-center justify-center gap-2 bg-white/90 text-center px-6 cursor-pointer"><span class="text-3xl text-goldDark">＋</span><span class="text-sm font-bold text-coffee">Envie uma foto de referência</span><span class="text-[11px] text-coffeeLight">Do celular ou computador. Vamos simular as cores na montagem.</span><input type="file" accept="image/png,image/jpeg,image/webp" class="sr-only" data-ref-input /></label>
                 <span class="absolute left-3 bottom-3 px-3 py-1.5 rounded-full bg-white/90 text-[10px] font-semibold text-coffee shadow-sm">Sua foto de referência</span>
@@ -372,7 +393,7 @@
         <!-- ================================================================= -->
         <!-- COLUNA DIREITA: PAINEL DE PERSONALIZAÇÃO DETALHADO (7 COLS)       -->
         <!-- ================================================================= -->
-        <div class="lg:col-span-6 space-y-5 lg:h-full lg:overflow-y-auto lg:pr-2 lg:pb-4" style="scrollbar-width:thin">
+        <div id="studioPanel" class="lg:col-span-12 space-y-5 lg:space-y-0 lg:absolute lg:left-3 lg:top-[68px] lg:bottom-3 lg:w-[410px] lg:z-40 lg:overflow-y-auto lg:rounded-3xl lg:bg-white/85 lg:backdrop-blur-md lg:border lg:border-white/70 lg:shadow-boutique lg:p-3" style="scrollbar-width:thin">
 
           <!-- 1. Formato da Peça -->
           <div class="bg-white rounded-3xl border border-borderSoft p-5 sm:p-6 shadow-card">
@@ -682,7 +703,9 @@
     /**
      * CONFIGURAÇÃO DE CONTATO (Substitua pelo número oficial de WhatsApp da loja)
      */
-    const WHATSAPP_NUMBER = "5511999999999";
+    let AI_ENDPOINT = "";
+    let WHATSAPP_NUMBER = "5511999999999";
+    const WHATSAPP_PLACEHOLDER = "5511999999999";
 
     /**
      * 1. OPÇÕES DE FORMATO
@@ -1088,6 +1111,8 @@
 
     const DEFAULT_STATE = {
       view: 'real',
+      autoAssembled: '',
+      aiNote: '',
       nameMode: 'cauda',
       nameX: 0,
       nameY: 92,
@@ -1133,7 +1158,8 @@
       ctx.drawImage(img, (N - w) / 2, (N - h) / 2, w, h);
       const px = ctx.getImageData(0, 0, N, N).data;
       const bins = Array.from({ length: 24 }, () => ({ w: 0, rgb: [0, 0, 0] }));
-      let gold = 0, silver = 0, light = [0, 0, 0], lightN = 0, total = 0;
+      let gold = 0, silver = 0, light = [0, 0, 0], lightN = 0, total = 0, dark = [0, 0, 0], darkN = 0, borderN = 0;
+      const borderBins = new Array(24).fill(0);
       for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) {
         const i = (y * N + x) * 4, r = px[i], g = px[i + 1], b = px[i + 2];
         const [hh, ss, ll] = rgb2hsl(r, g, b);
@@ -1142,11 +1168,15 @@
         total++;
         if (ll > 0.93 || ll < 0.07) continue;
         if (ss > 0.28 && ll > 0.18 && ll < 0.85) {
-          const wt = ss * (1 - Math.abs(ll - 0.5)) * cw, bn = bins[Math.floor(hh / 15) % 24];
+          const wt = Math.pow(ss, 2.2) * (1 - Math.abs(ll - 0.5)) * cw, bn = bins[Math.floor(hh / 15) % 24];
+          if (x < N * 0.1 || x > N * 0.9 || y < N * 0.1 || y > N * 0.9) { borderBins[Math.floor(hh / 15) % 24]++; borderN++; }
           bn.w += wt; bn.rgb[0] += r * wt; bn.rgb[1] += g * wt; bn.rgb[2] += b * wt;
           if (hh > 36 && hh < 56 && ss > 0.4 && ll > 0.4) gold += cw;
         } else if (ss < 0.18 && ll > 0.55 && ll < 0.9) { silver += cw; light[0] += r; light[1] += g; light[2] += b; lightN++; }
+        else if (ll < 0.3 && ll > 0.04) { dark[0] += r; dark[1] += g; dark[2] += b; darkN++; }
       }
+      // cores que dominam a moldura da foto são fundo (mesa, parede): perdem peso
+      bins.forEach((bn, k) => { const share = (borderBins[k] + borderBins[(k + 23) % 24] * 0.5 + borderBins[(k + 1) % 24] * 0.5) / Math.max(1, N * N * 0.36); if (share > 0.12) { bn.w *= 0.3; } });
       // agrupa vizinhos e escolhe a cor dominante (ignora o dourado quando há outra cor forte)
       let best = -1, bw = 0;
       bins.forEach((_, k) => {
@@ -1165,7 +1195,12 @@
       let metal = null;
       if (gold > total * 0.03 && gold >= silver) metal = 'ouro18k';
       else if (silver > total * 0.1) metal = 'prata_envelhecida';
-      return { rgb, hue: hh, sat: ss, light: ll, metal };
+      let cord = null;
+      if (darkN > total * 0.015) {
+        const av = dark.map(v => v / darkN); let bd = 1e9;
+        CORD_OPTIONS.forEach(o => { const n = parseInt(o.hex.slice(1), 16), d = Math.hypot(av[0] - (n >> 16), av[1] - ((n >> 8) & 255), av[2] - (n & 255)); if (d < bd) { bd = d; cord = o.id; } });
+      }
+      return { rgb, hue: hh, sat: ss, light: ll, metal, cord };
     }
     function describeColor(p) {
       if (p.sat < 0.2) return p.light > 0.7 ? 'branco/pérola' : 'cinza/grafite';
@@ -1198,17 +1233,54 @@
       img.onload = () => {
         const p = analyzePhoto(img), panel = document.getElementById('photoSimPanel');
         panel.classList.remove('hidden');
-        if (!p) { photoBase = null; document.getElementById('photoSwatches').innerHTML = ''; document.getElementById('photoSimText').textContent = 'Não consegui identificar uma cor dominante nessa foto. Descreva a cor nas observações ou tente uma foto com a peça em destaque.'; return; }
+        if (!p) { photoBase = null; document.getElementById('photoSwatches').innerHTML = ''; document.getElementById('photoSimText').textContent = 'Não consegui identificar uma cor dominante nessa foto. Descreva a cor nas observações ou tente uma foto com a peça em destaque.'; state.autoAssembled = 'cores'; if (AI_ENDPOINT) runAiAssist(src); return; }
         photoBase = p;
         photoShader = p.sat < 0.2 && p.light > 0.7 ? 'pearl' : (p.hue > 10 && p.hue < 40 && p.light < 0.42 ? 'wood' : 'pearl');
         const metalName = p.metal === 'ouro18k' ? 'dourados' : p.metal === 'prata_envelhecida' ? 'prateados' : null;
         document.getElementById('photoSwatches').innerHTML = `<span class="w-9 h-9 rounded-full border border-black/15 shadow-inner" style="background:${toHex(p.rgb)}"></span><span class="text-xs font-semibold text-coffee">${describeColor(p)}</span>`;
-        document.getElementById('photoSimText').textContent = 'Identifiquei contas em tom ' + describeColor(p) + (metalName ? ' e metais ' + metalName : '') + ' e apliquei na montagem. É uma simulação aproximada: formato, quantidade de contas e detalhes finos o ateliê confirma com você pela foto original.';
+        document.getElementById('photoSimText').textContent = 'Identifiquei contas em tom ' + describeColor(p) + (metalName ? ' e metais ' + metalName : '') + (p.cord ? ', fio ' + (CORD_OPTIONS.find(o => o.id === p.cord) || {}).name.toLowerCase() : '') + ' e apliquei na montagem. É uma simulação aproximada: formato, quantidade de contas e detalhes finos o ateliê confirma com você pela foto original.';
+        if (p.cord) state.cord = p.cord;
+        state.autoAssembled = 'cores'; state.aiNote = '';
         applyPhotoSim(true);
+        const cn = (CORD_OPTIONS.find(o => o.id === p.cord) || {}).name;
+        stageToast('✨ Montei a peça a partir da sua foto: contas <b>' + describeColor(p) + '</b>' + (cn ? ', fio <b>' + cn.toLowerCase() + '</b>' : '') + (metalName ? ', metais <b>' + metalName + '</b>' : '') + '. Ajuste o que quiser no painel ao lado.');
+        if (AI_ENDPOINT) runAiAssist(src);
       };
       img.src = src;
     }
+    function shrinkImage(src, max) {
+      return new Promise((res, rej) => { const i = new Image(); i.onload = () => { const k = Math.min(1, max / Math.max(i.width, i.height)), c = document.createElement('canvas'); c.width = i.width * k; c.height = i.height * k; c.getContext('2d').drawImage(i, 0, 0, c.width, c.height); res(c.toDataURL('image/jpeg', 0.82)); }; i.onerror = rej; i.src = src; });
+    }
+    async function runAiAssist(src) {
+      stageToast('🤖 Analisando a foto com IA… (alguns segundos)');
+      try {
+        const small = await shrinkImage(src, 900), L = l => l.map(o => ({ id: o.id, name: o.name }));
+        const r = await fetch(AI_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ image: small, options: { bead: L(BEAD_OPTIONS.filter(o => o.id !== 'foto')), pater: L(PATER_OPTIONS), finish: L(FINISH_OPTIONS), cord: L(CORD_OPTIONS), crucifix: L(CRUCIFIX_OPTIONS), centerpiece: L(CENTERPIECE_OPTIONS) } }) });
+        if (!r.ok) throw new Error('http ' + r.status);
+        applyAiResult(await r.json());
+      } catch (e) { state.autoAssembled = state.autoAssembled || 'cores'; stageToast('⚠️ A IA não respondeu agora. Mantive a montagem por cores — a Rakelly confere pela sua foto.'); updateStudioUI(); }
+    }
+    function applyAiResult(a) {
+      const has = (list, id) => !!id && list.some(o => o.id === id);
+      if (a.bead_color_hex && /^#[0-9a-f]{6}$/i.test(a.bead_color_hex)) {
+        const [h, sa, l] = hexHsl(a.bead_color_hex), n = parseInt(a.bead_color_hex.slice(1), 16);
+        photoBase = { rgb: [n >> 16, (n >> 8) & 255, n & 255], hue: h, sat: sa, light: l, metal: null, cord: null };
+        if (['pearl', 'crystal', 'stone', 'wood', 'crochet'].includes(a.bead_material)) photoShader = a.bead_material;
+        document.getElementById('photoSimPanel').classList.remove('hidden'); applyPhotoSim(false);
+      }
+      if (has(CORD_OPTIONS, a.cord)) state.cord = a.cord;
+      if (has(FINISH_OPTIONS, a.finish)) state.finish = a.finish;
+      if (has(PATER_OPTIONS, a.pater)) state.pater = a.pater;
+      if (has(CRUCIFIX_OPTIONS, a.crucifix)) state.crucifix = a.crucifix;
+      if (has(CENTERPIECE_OPTIONS, a.centerpiece)) state.centerpiece = a.centerpiece;
+      const nm = String(a.name || '').replace(/[^A-Za-zÀ-ú ]/g, '').trim().slice(0, 12); if (nm) state.customName = nm;
+      state.autoAssembled = 'ia'; state.aiNote = String(a.notes || a.summary || '').replace(/[<>]/g, '').slice(0, 400);
+      updateStudioUI();
+      const unsure = a.is_rosary === false || (a.confidence ?? 1) < 0.5;
+      stageToast((unsure ? '⚠️ <b>Não tenho certeza</b> do que é esta peça' : '🤖 <b>IA analisou a foto</b>') + (a.guess ? ': ' + String(a.guess).replace(/[<>]/g, '').slice(0, 120) : '') + '. Montei o mais próximo possível — a Rakelly vai conferir com a sua foto.');
+    }
     function undoPhotoSim() {
+      state.autoAssembled = ''; state.aiNote = '';
       const i = BEAD_OPTIONS.findIndex(o => o.id === 'foto'); if (i >= 0) BEAD_OPTIONS.splice(i, 1);
       state.bead = DEFAULT_STATE.bead; photoBase = null;
       document.getElementById('photoSimPanel').classList.add('hidden');
@@ -1317,6 +1389,20 @@ const REAL_CLS = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAyAAAAMgCAAAAAD+
       }
       nameCubes.forEach(k => drawNameCube(cx2, k.x, k.y, k.sz, k.ch, k.ang, fin.mMid));
       cx2.restore();
+    }
+    function renderSummary() {
+      const box = document.getElementById('summaryList'); if (!box) return;
+      const f = getOpt(FORMAT_OPTIONS, state.format), b = getOpt(BEAD_OPTIONS, state.bead), p = getOpt(PATER_OPTIONS, state.pater), m = getOpt(FINISH_OPTIONS, state.finish),
+        c = getOpt(CENTERPIECE_OPTIONS, state.centerpiece), cr = getOpt(CRUCIFIX_OPTIONS, state.crucifix), cd = CORD_OPTIONS.find(x => x.id === state.cord) || CORD_OPTIONS[0], pk = getOpt(PACKAGING_OPTIONS, state.packaging);
+      const sw = hex => `<span class="w-4 h-4 rounded-full border border-black/15" style="background:${hex}"></span>`, nm = (state.customName || '').trim();
+      const rows = [[0, 'Peça', f.name || f.title, ''], [1, 'Contas', b.name, sw(b.cMid)], [2, 'Pai-Nosso', p.name, sw((p.overrideBead && p.overrideBead.cMid) || '#d9cfc0')], [3, 'Metais', m.name, sw(m.mMid)], [3, 'Fio', cd.name, sw(cd.hex)], [3, 'Crucifixo', cr.name, ''],
+        [4, 'Entremeio', c.name, c.img ? `<img src="${c.img}" class="h-7 w-auto" alt="">` : ''], [5, 'Nome', nm ? nm.toUpperCase() : 'sem nome', ''], [5, 'Embalagem', pk.name, '']];
+      box.innerHTML = rows.map(([i, l, v, ic]) => `<button type="button" data-goto="${i}" class="w-full flex items-center gap-2.5 text-left px-2.5 py-1.5 rounded-xl hover:bg-sand/70"><span class="w-6 flex justify-center shrink-0">${ic}</span><span class="flex-1 min-w-0"><span class="block text-[9px] uppercase tracking-wider text-coffeeLight">${l}</span><span class="block text-[12px] font-semibold text-coffee truncate">${v}</span></span></button>`).join('');
+    }
+    function stageToast(html) {
+      let t = document.getElementById('stageToast');
+      if (!t) { t = document.createElement('div'); t.id = 'stageToast'; t.className = 'absolute bottom-14 left-1/2 lg:left-[calc(50%+70px)] -translate-x-1/2 z-30 max-w-[88%] w-max px-4 py-2.5 rounded-2xl bg-coffee/95 text-white text-xs leading-snug shadow-lg'; document.getElementById('workbenchStage').appendChild(t); }
+      t.innerHTML = html; t.classList.remove('hidden'); clearTimeout(t._h); t._h = setTimeout(() => t.classList.add('hidden'), 9000);
     }
     function syncRealView() {
       const canReal = REAL.ready && state.format === 'terco', on = canReal && state.view === 'real';
@@ -2047,6 +2133,11 @@ const REAL_CLS = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAyAAAAMgCAAAAAD+
       if (state.referenceImageName) lines.push(`Foto anexada: ${state.referenceImageName} (enviar o arquivo junto no atendimento)`);
       if (notes) { lines.push(`Observações: ${notes}`); }
 
+      if (state.autoAssembled) {
+        lines.push('');
+        lines.push('⚠️ AVISO PARA O ATELIÊ: a montagem foi sugerida automaticamente ' + (state.autoAssembled === 'ia' ? 'por inteligência artificial' : 'por análise de cores') + ' a partir da foto enviada pelo cliente e pode não refletir todos os detalhes. Conferir com a foto de referência.');
+        if (state.aiNote) lines.push('Observações da IA: ' + state.aiNote);
+      }
       return lines.join('\n');
     }
 
@@ -2124,6 +2215,7 @@ const REAL_CLS = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAyAAAAMgCAAAAAD+
 
       renderControls();
       syncRealView();
+      renderSummary();
       document.getElementById('orderTextPreview').textContent = generateOrderMessage();
     }
 
@@ -2225,6 +2317,10 @@ const REAL_CLS = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAyAAAAMgCAAAAAD+
       container.addEventListener('pointermove', (e) => { if (!dragState) return; viewState.x = dragState.baseX + (e.clientX - dragState.startX); viewState.y = dragState.baseY + (e.clientY - dragState.startY); applyStageTransform(); });
       container.addEventListener('pointerup', () => { dragState = null; container.classList.remove('is-dragging'); });
       container.addEventListener('pointercancel', () => { dragState = null; container.classList.remove('is-dragging'); });
+      let pinch = null; const pd = t => Math.hypot(t[0].clientX - t[1].clientX, t[0].clientY - t[1].clientY);
+      stage.addEventListener('touchstart', e => { if (e.touches.length === 2) { pinch = { d: pd(e.touches), s: viewState.scale }; dragState = null; } }, { passive: true });
+      stage.addEventListener('touchmove', e => { if (pinch && e.touches.length === 2) { e.preventDefault(); viewState.scale = Math.min(2.2, Math.max(0.65, +(pinch.s * pd(e.touches) / pinch.d).toFixed(2))); applyStageTransform(); } }, { passive: false });
+      stage.addEventListener('touchend', e => { if (e.touches.length < 2) pinch = null; });
       stage.addEventListener('wheel', (e) => { if (e.ctrlKey || e.metaKey) { e.preventDefault(); viewState.scale = Math.min(2.2, Math.max(0.65, +(viewState.scale - e.deltaY * 0.001).toFixed(2))); applyStageTransform(); } }, { passive: false });
       applyStageTransform();
       document.getElementById('toggleReferenceViewBtn').addEventListener('click', () => setReferenceView(!showingReferencePhoto));
@@ -2260,6 +2356,8 @@ const REAL_CLS = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAyAAAAMgCAAAAAD+
 
       document.querySelectorAll('[data-ref-input]').forEach(inp => inp.addEventListener('change', e => { const f = e.target.files?.[0]; if (!f) return; const dt = new DataTransfer(); dt.items.add(f); const m = document.getElementById('referenceFileInput'); m.files = dt.files; m.dispatchEvent(new Event('change')); e.target.value = ''; }));
       ['nameX', 'nameY', 'nameSize'].forEach(k => document.getElementById(k).addEventListener('input', e => { state[k] = Number(e.target.value); updateStudioUI(); }));
+      document.getElementById('summaryList').addEventListener('click', e => { const b = e.target.closest('[data-goto]'); if (b) document.querySelectorAll('#stepNav button')[Number(b.dataset.goto)].click(); });
+      document.getElementById('summaryGoSend').addEventListener('click', () => { const n = document.querySelectorAll('#stepNav button'); n[n.length - 1].click(); });
       document.getElementById('viewRealBtn').addEventListener('click', () => { if (state.format !== 'terco') return; state.view = 'real'; updateStudioUI(); });
       document.getElementById('viewDrawBtn').addEventListener('click', () => { state.view = 'draw'; updateStudioUI(); });
       loadRealAssets();
@@ -2273,15 +2371,24 @@ const REAL_CLS = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAyAAAAMgCAAAAAD+
 
       // ===== Etapas: uma escolha por vez, com a navegação colada na prévia =====
       (function initSteps() {
-        const col = document.querySelector('#estudio div.lg\\:col-span-6');
+        const col = document.getElementById('studioPanel');
         const stage = document.getElementById('workbenchStage');
         if (!col || !stage) return;
         const cards = [...col.children];
         const labels = ['Peça', 'Contas', 'Pai-Nosso', 'Metais e cruz', 'Entremeio', 'Nome e embalagem', 'Medidas e foto', 'Enviar'];
         const nav = document.createElement('div');
-        nav.className = 'flex gap-1.5 overflow-x-auto px-3 py-2.5 border-t border-borderSoft bg-cream/70';
+        nav.id = 'stepNav'; nav.className = 'flex gap-1.5 overflow-x-auto flex-1 min-w-0 py-2.5';
         nav.style.scrollbarWidth = 'none';
-        stage.insertAdjacentElement('afterend', nav);
+        nav.addEventListener('wheel', e => { if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) { nav.scrollLeft += e.deltaY; e.preventDefault(); } }, { passive: false });
+        const wrap = document.createElement('div'); wrap.id = 'stepNavWrap'; wrap.className = 'flex items-center gap-1.5 px-2 border-t border-borderSoft bg-cream/70';
+        const arrow = (t, d) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = t; b.title = d < 0 ? 'Etapa anterior' : 'Próxima etapa'; b.className = 'shrink-0 w-9 h-9 rounded-full bg-white border border-borderSoft text-coffee text-lg font-bold leading-none hover:border-gold hover:text-goldDark'; b.addEventListener('click', () => show(Math.max(0, Math.min(cards.length - 1, cur + d)), true)); return b; };
+        wrap.append(arrow('‹', -1), nav, arrow('›', 1));
+        const place = () => {
+          const lg = window.innerWidth >= 1024;
+          if (lg) { col.prepend(wrap); wrap.classList.add('sticky', 'top-0', 'z-10', 'rounded-2xl', 'mb-2'); wrap.classList.remove('border-t'); }
+          else { stage.insertAdjacentElement('afterend', wrap); wrap.classList.remove('sticky', 'top-0', 'z-10', 'rounded-2xl', 'mb-2'); wrap.classList.add('border-t'); }
+        };
+        place(); window.addEventListener('resize', place);
         let cur = 0;
         function show(i, scroll) {
           cur = i;
@@ -2344,8 +2451,73 @@ const REAL_CLS = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAyAAAAMgCAAAAAD+
       document.getElementById('referenceInput').addEventListener('input', (e) => { state.reference = e.target.value; document.getElementById('orderTextPreview').textContent = generateOrderMessage(); });
 
       // Enviar pedido via WhatsApp
+
+      // ===== Ficha em imagem (para anexar no WhatsApp / Instagram) =====
+      const loadImgEl = src => new Promise(res => { const i = new Image(); i.onload = () => res(i); i.onerror = () => res(null); i.src = src; });
+      async function buildFichaBlob() {
+        const W = 1080, pad = 48, lh = 32;
+        const cv = document.createElement('canvas'), c = cv.getContext('2d');
+        const real = !document.getElementById('realCanvas').classList.contains('hidden');
+        let img, iw, ih;
+        if (real) { img = document.getElementById('realCanvas'); iw = img.width; ih = img.height; }
+        else {
+          let xml = new XMLSerializer().serializeToString(document.getElementById('mainRosarySvg')); if (!xml.includes('xmlns="http://www.w3.org/2000/svg"')) xml = xml.replace('<svg', '<svg xmlns="http://www.w3.org/2000/svg"');
+          img = await loadImgEl(URL.createObjectURL(new Blob([xml], { type: 'image/svg+xml' }))); iw = 380; ih = 530;
+        }
+        const ref = state.referenceImageData ? await loadImgEl(state.referenceImageData) : null;
+        const wL = 440, xR = pad + wL + 40, textW = ref ? W - 2 * pad : W - xR - pad;
+        c.font = '500 22px "Plus Jakarta Sans", sans-serif';
+        const rows = [];
+        generateOrderMessage().replace(/\*/g, '').split('\n').forEach(l => {
+          if (!l.trim()) { rows.push(''); return; }
+          let cur = ''; l.split(' ').forEach(w => { const t = cur ? cur + ' ' + w : w; if (c.measureText(t).width > textW && cur) { rows.push(cur); cur = w; } else cur = t; }); rows.push(cur);
+        });
+        const fit = (w, h, bw, bh) => { const k = Math.min(bw / w, bh / h); return [w * k, h * k]; };
+        const y0 = 130; let H, textX, textY, draw;
+        if (ref) {
+          const cw = (W - 3 * pad) / 2, boxH = 500, imgTop = y0 + 34;
+          textX = pad; textY = imgTop + boxH + 56; H = textY + rows.length * lh + 90;
+          draw = () => {
+            [['Sua montagem', img, iw, ih, pad], ['Referência enviada pelo cliente', ref, ref.width, ref.height, pad * 2 + cw]].forEach(([lab, im, w, h, x]) => {
+              c.fillStyle = '#7A675B'; c.font = '700 19px "Plus Jakarta Sans", sans-serif'; c.fillText(lab, x, y0 + 14);
+              c.fillStyle = '#FFFFFF'; rrect(c, x, imgTop, cw, boxH, 22); c.fill();
+              const [dw, dh] = fit(w, h, cw - 24, boxH - 24); c.drawImage(im, x + (cw - dw) / 2, imgTop + (boxH - dh) / 2, dw, dh);
+            });
+          };
+        } else {
+          const ph = Math.round(wL * ih / iw);
+          textX = xR; textY = y0 + 24; H = Math.max(y0 + ph, y0 + rows.length * lh) + 90;
+          draw = () => { c.fillStyle = '#FFFFFF'; rrect(c, pad - 8, y0 - 8, wL + 16, ph + 16, 22); c.fill(); c.drawImage(img, pad, y0, wL, ph); };
+        }
+        cv.width = W; cv.height = H;
+        c.fillStyle = '#F5F0E6'; c.fillRect(0, 0, W, H);
+        c.fillStyle = '#B68D40'; c.fillRect(0, 0, W, 8);
+        c.fillStyle = '#3A2E28'; c.font = '700 46px "Cormorant Garamond", serif'; c.fillText('Children Artesanato', pad, 70);
+        c.fillStyle = '#7A675B'; c.font = '500 20px "Plus Jakarta Sans", sans-serif'; c.fillText('Ficha da peça · solicitação de orçamento personalizado', pad, 102);
+        draw();
+        c.fillStyle = '#3A2E28';
+        rows.forEach((t, i) => { c.font = (i === 0 ? '700 ' : '500 ') + '22px "Plus Jakarta Sans", sans-serif'; c.fillText(t, textX, textY + i * lh); });
+        c.fillStyle = '#7A675B'; c.font = '500 17px "Plus Jakarta Sans", sans-serif'; c.fillText('Montado no estúdio virtual · nenhum valor definido: o ateliê envia o orçamento após analisar a ficha.', pad, H - 34);
+        return new Promise(res => cv.toBlob(res, 'image/png'));
+      }
+      const copyBtn0 = document.getElementById('copyOrderBtn');
+      copyBtn0.insertAdjacentHTML('afterend', `<button type="button" id="shareFichaBtn" class="${copyBtn0.className}">Baixar / compartilhar imagem da ficha</button>`);
+      document.getElementById('shareFichaBtn').addEventListener('click', async () => {
+        const b = document.getElementById('shareFichaBtn'), old = b.textContent; b.textContent = 'Gerando imagem…';
+        try {
+          const blob = await buildFichaBlob(), file = new File([blob], 'ficha-children-artesanato.png', { type: 'image/png' });
+          if (navigator.canShare && navigator.canShare({ files: [file] })) {
+            try { await navigator.share({ files: [file], text: 'Olá! Segue a ficha da peça que montei. Gostaria de solicitar um orçamento personalizado.' }); b.textContent = old; return; } catch (e) { if (e.name === 'AbortError') { b.textContent = old; return; } }
+          }
+          const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'ficha-children-artesanato.png'; a.click();
+          dlgAlert('Imagem da ficha baixada. Anexe-a na conversa do WhatsApp ou do Instagram.');
+        } catch (e) { dlgAlert('Não foi possível gerar a imagem agora. Use “Copiar” e envie o texto.'); }
+        b.textContent = old;
+      });
+
       document.getElementById('sendWhatsappBtn').addEventListener('click', () => {
         const text = encodeURIComponent(generateOrderMessage());
+        if (WHATSAPP_NUMBER === WHATSAPP_PLACEHOLDER) { dlgAlert('O WhatsApp do ateliê ainda não foi configurado. Use “Copiar para Instagram Direct” ou baixe a imagem da ficha e envie por onde preferir.'); return; }
         window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${text}`, '_blank', 'noopener,noreferrer');
       });
 
@@ -2392,7 +2564,7 @@ const LISTS = {
 };
 const ORIG = Object.fromEntries(Object.entries(LISTS).map(([k, v]) => [k, v.arr.slice()]));
 const PRESET_ORIG = JSON.parse(JSON.stringify(PRESET_MODELS));
-let AD = { pin: '', showPrices: false, models: null, custom: {}, hidden: {}, rename: {} };
+let AD = { pin: '', showPrices: false, models: null, custom: {}, hidden: {}, rename: {}, contact: {}, ai: {} };
 const store = { get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }, set(k, v) { try { localStorage.setItem(k, v); return true; } catch (e) { return false; } } };
 try { Object.assign(AD, JSON.parse(store.get(AK) || '{}')); } catch (e) {}
 const hasLocal = !!store.get(AK);
@@ -2414,6 +2586,8 @@ function dlg({ title, msg, input, ok = 'OK', cancel }) {
 }
 const dlgAlert = m => dlg({ title: 'Aviso', msg: m });
 function applyAD() {
+  AI_ENDPOINT = (AD.ai && AD.ai.endpoint) || '';
+  const wa = String((AD.contact && AD.contact.whatsapp) || '').replace(/\D/g, ''); if (wa.length >= 10) WHATSAPP_NUMBER = wa;
   Object.entries(LISTS).forEach(([k, v]) => {
     const keep = ORIG[k].filter(o => !AD.hidden[k + ':' + o.id]);
     const all = [...keep, ...(AD.custom[k] || []).filter(o => !AD.hidden[k + ':' + o.id])];
@@ -2499,6 +2673,10 @@ function admSettings() {
     <h3 class="font-serif-title text-xl font-bold">Preços no catálogo</h3>
     <label class="flex items-center gap-2 text-sm"><input type="checkbox" data-a="prices" ${AD.showPrices ? 'checked' : ''}> Mostrar o preço de referência dos modelos para os clientes</label>
     <p class="text-[11px] text-coffeeLight">Desligado: o site segue sem preços. O preço de cada modelo é preenchido em Catálogo → Editar.</p>
+    <h3 class="font-serif-title text-xl font-bold pt-2">WhatsApp do ateliê</h3><div class="flex gap-2"><input id="waInput" value="${(AD.contact && AD.contact.whatsapp) || ''}" placeholder="5584999999999" inputmode="numeric" class="${inp}"><button data-a="saveWa" class="${btnS}">Salvar</button></div>
+    <p class="text-[11px] text-coffeeLight">Código do país + DDD + número, só dígitos. Depois de salvar, baixe o catalogo.json e publique.</p>
+    <h3 class="font-serif-title text-xl font-bold pt-2">IA para ler fotos (opcional)</h3><div class="flex gap-2"><input id="aiInput" value="${(AD.ai && AD.ai.endpoint) || ''}" placeholder="https://seu-worker.workers.dev" class="${inp}"><button data-a="saveAi" class="${btnS}">Salvar</button></div>
+    <p class="text-[11px] text-coffeeLight">Endereço do serviço de IA (veja o arquivo ai-worker.js). Vazio = o site usa só a análise de cores.</p>
     <h3 class="font-serif-title text-xl font-bold pt-2">PIN</h3><div class="flex gap-2"><input id="newPin" placeholder="Novo PIN" class="${inp}"><button data-a="savePin" class="${btnS}">Trocar</button></div>
     <p class="text-[11px] text-coffeeLight">O PIN é uma trava simples deste navegador, não uma segurança de servidor.</p></div>
   <div class="bg-white rounded-2xl border border-borderSoft p-5 space-y-3"><h3 class="font-serif-title text-xl font-bold">Publicar para os clientes</h3>
@@ -2536,8 +2714,10 @@ function admClick(e) {
   }
   else if (a === 'delOpt') { const k = ui.list; AD.custom[k] = (AD.custom[k] || []).filter(o => o.id !== v); saveAD(); applyAD(); refreshSite(); admRender(); }
   else if (a === 'renOpt') { dlg({ title: 'Renomear', msg: 'Novo nome para este tipo:', input: 'text', cancel: 1, ok: 'Salvar' }).then(n => { if (n && clean(n)) { AD.rename = AD.rename || {}; AD.rename[v] = clean(n); saveAD(); applyAD(); refreshSite(); admRender(); } }); }
+  else if (a === 'saveWa') { const w = el('waInput').value.replace(/\D/g, ''); if (w.length < 10) { dlgAlert('Informe o número completo, com país e DDD (ex.: 5584999999999).'); return; } AD.contact = { whatsapp: w }; saveAD(); applyAD(); dlgAlert('WhatsApp salvo. Para os clientes verem, baixe o catalogo.json e publique.'); }
+  else if (a === 'saveAi') { const u = el('aiInput').value.trim(); if (u && !/^https:\/\//.test(u)) { dlgAlert('O endereço precisa começar com https://'); return; } AD.ai = { endpoint: u }; saveAD(); applyAD(); dlgAlert(u ? 'IA ligada. Baixe o catalogo.json e publique para valer para os clientes.' : 'IA desligada.'); }
   else if (a === 'savePin') { const p = el('newPin').value.trim(); if (p) { AD.pin = p; saveAD(); dlgAlert('PIN atualizado.'); } }
-  else if (a === 'export') { const d = { showPrices: AD.showPrices, models: AD.models, custom: AD.custom, hidden: AD.hidden, rename: AD.rename }; const u = URL.createObjectURL(new Blob([JSON.stringify(d)], { type: 'application/json' })); const l = document.createElement('a'); l.href = u; l.download = 'catalogo.json'; l.click(); }
+  else if (a === 'export') { const d = { showPrices: AD.showPrices, models: AD.models, custom: AD.custom, hidden: AD.hidden, rename: AD.rename, contact: AD.contact, ai: AD.ai }; const u = URL.createObjectURL(new Blob([JSON.stringify(d)], { type: 'application/json' })); const l = document.createElement('a'); l.href = u; l.download = 'catalogo.json'; l.click(); }
   else if (a === 'reset') { dlg({ title: 'Restaurar', msg: 'Voltar ao catálogo e aos tipos originais?', cancel: 1, ok: 'Restaurar' }).then(ok => { if (ok) { AD = { pin: AD.pin, showPrices: false, models: JSON.parse(JSON.stringify(PRESET_ORIG)), custom: {}, hidden: {}, rename: {} }; saveAD(); applyAD(); refreshSite(); admRender(); } }); }
 }
 function admInput(e) {
