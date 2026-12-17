@@ -1171,7 +1171,7 @@
           const wt = Math.pow(ss, 2.2) * (1 - Math.abs(ll - 0.5)) * cw, bn = bins[Math.floor(hh / 15) % 24];
           if (x < N * 0.1 || x > N * 0.9 || y < N * 0.1 || y > N * 0.9) { borderBins[Math.floor(hh / 15) % 24]++; borderN++; }
           bn.w += wt; bn.rgb[0] += r * wt; bn.rgb[1] += g * wt; bn.rgb[2] += b * wt;
-          if (hh > 36 && hh < 56 && ss > 0.4 && ll > 0.4) gold += cw;
+          if (hh > 38 && hh < 58 && ss > 0.3 && ll > 0.42) gold += cw;
         } else if (ss < 0.18 && ll > 0.55 && ll < 0.9) { silver += cw; light[0] += r; light[1] += g; light[2] += b; lightN++; }
         else if (ll < 0.3 && ll > 0.04) { dark[0] += r; dark[1] += g; dark[2] += b; darkN++; }
       }
@@ -1185,7 +1185,7 @@
         if (adj > bw) { bw = adj; best = k; }
       });
       let rgb = null;
-      if (best >= 0 && bw > total * 0.02) {
+      if (best >= 0 && bw > total * 0.004) {
         const ks = [best, (best + 23) % 24, (best + 1) % 24];
         const W = ks.reduce((a, k) => a + bins[k].w, 0);
         rgb = [0, 1, 2].map(c => ks.reduce((a, k) => a + bins[k].rgb[c], 0) / W);
@@ -1193,10 +1193,10 @@
       else return null;
       const [hh, ss, ll] = rgb2hsl(...rgb);
       let metal = null;
-      if (gold > total * 0.03 && gold >= silver) metal = 'ouro18k';
+      if (gold > total * 0.004 && gold >= silver * 0.15) metal = 'ouro18k';
       else if (silver > total * 0.1) metal = 'prata_envelhecida';
       let cord = null;
-      if (darkN > total * 0.015) {
+      if (false) { // o fio só é deduzido pela IA (cores escuras da foto costumam ser mesa/fundo)
         const av = dark.map(v => v / darkN); let bd = 1e9;
         CORD_OPTIONS.forEach(o => { const n = parseInt(o.hex.slice(1), 16), d = Math.hypot(av[0] - (n >> 16), av[1] - ((n >> 8) & 255), av[2] - (n & 255)); if (d < bd) { bd = d; cord = o.id; } });
       }
@@ -1258,7 +1258,12 @@
         const r = await fetch(AI_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ image: small, options: { bead: L(BEAD_OPTIONS.filter(o => o.id !== 'foto')), pater: L(PATER_OPTIONS), finish: L(FINISH_OPTIONS), cord: L(CORD_OPTIONS), crucifix: L(CRUCIFIX_OPTIONS), centerpiece: L(CENTERPIECE_OPTIONS) } }) });
         if (!r.ok) throw new Error('http ' + r.status);
         applyAiResult(await r.json());
-      } catch (e) { state.autoAssembled = state.autoAssembled || 'cores'; stageToast('⚠️ A IA não respondeu agora. Mantive a montagem por cores — a Rakelly confere pela sua foto.'); updateStudioUI(); }
+      } catch (e) {
+        const m = String(e && e.message || ''), why = m.includes('403') ? 'o Worker recusou o pedido (o ALLOWED_ORIGIN precisa ser igual ao endereço deste site)' : m.includes('502') ? 'o Worker não conseguiu rodar a IA (confira o binding “AI”, com esse nome exato)' : m.includes('400') ? 'a foto não foi aceita (tente outra, menor)' : 'não consegui falar com o Worker (endereço errado, Worker sem deploy ou CORS)';
+        state.autoAssembled = state.autoAssembled || 'cores'; updateStudioUI();
+        stageToast('⚠️ A IA não respondeu: ' + why + '. Mantive a montagem por cores — a Rakelly confere pela sua foto.');
+        console.warn('IA:', m);
+      }
     }
     function applyAiResult(a) {
       const has = (list, id) => !!id && list.some(o => o.id === id);
