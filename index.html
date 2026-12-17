@@ -1259,7 +1259,7 @@
         if (!r.ok) throw new Error('http ' + r.status);
         applyAiResult(await r.json());
       } catch (e) {
-        const m = String(e && e.message || ''), why = m.includes('403') ? 'o Worker recusou o pedido (o ALLOWED_ORIGIN precisa ser igual ao endereço deste site)' : m.includes('502') ? 'o Worker não conseguiu rodar a IA (confira o binding “AI”, com esse nome exato)' : m.includes('400') ? 'a foto não foi aceita (tente outra, menor)' : 'não consegui falar com o Worker (endereço errado, Worker sem deploy ou CORS)';
+        const m = String(e && e.message || ''), why = m.includes('403') ? 'o Worker recusou o pedido (o ALLOWED_ORIGIN precisa ser igual ao endereço deste site)' : m.includes('502') ? 'o Worker não conseguiu rodar a IA (confira o binding “AI”, com esse nome exato)' : m.includes('400') ? 'a foto não foi aceita (tente outra, menor)' : 'não consegui falar com o Worker. Este site está em ' + location.origin + ' e o ALLOWED_ORIGIN do Worker precisa ser exatamente esse endereço (ou o código ainda não foi publicado com Deploy)';
         state.autoAssembled = state.autoAssembled || 'cores'; updateStudioUI();
         stageToast('⚠️ A IA não respondeu: ' + why + '. Mantive a montagem por cores — a Rakelly confere pela sua foto.');
         console.warn('IA:', m);
@@ -2683,6 +2683,7 @@ function admSettings() {
     <p class="text-[11px] text-coffeeLight">Código do país + DDD + número, só dígitos. Depois de salvar, baixe o catalogo.json e publique.</p>
     <h3 class="font-serif-title text-xl font-bold pt-2">IA para ler fotos (opcional)</h3><div class="flex gap-2"><input id="aiInput" value="${(AD.ai && AD.ai.endpoint) || ''}" placeholder="https://seu-worker.workers.dev" class="${inp}"><button data-a="saveAi" class="${btnS}">Salvar</button></div>
     <p class="text-[11px] text-coffeeLight">Endereço do serviço de IA (veja o arquivo ai-worker.js). Vazio = o site usa só a análise de cores.</p>
+    <button data-a="testAi" class="${btnS}">Testar conexão da IA</button><p id="aiTestOut" class="text-xs leading-snug"></p>
     <h3 class="font-serif-title text-xl font-bold pt-2">PIN</h3><div class="flex gap-2"><input id="newPin" placeholder="Novo PIN" class="${inp}"><button data-a="savePin" class="${btnS}">Trocar</button></div>
     <p class="text-[11px] text-coffeeLight">O PIN é uma trava simples deste navegador, não uma segurança de servidor.</p></div>
   <div class="bg-white rounded-2xl border border-borderSoft p-5 space-y-3"><h3 class="font-serif-title text-xl font-bold">Publicar para os clientes</h3>
@@ -2721,6 +2722,19 @@ function admClick(e) {
   else if (a === 'delOpt') { const k = ui.list; AD.custom[k] = (AD.custom[k] || []).filter(o => o.id !== v); saveAD(); applyAD(); refreshSite(); admRender(); }
   else if (a === 'renOpt') { dlg({ title: 'Renomear', msg: 'Novo nome para este tipo:', input: 'text', cancel: 1, ok: 'Salvar' }).then(n => { if (n && clean(n)) { AD.rename = AD.rename || {}; AD.rename[v] = clean(n); saveAD(); applyAD(); refreshSite(); admRender(); } }); }
   else if (a === 'saveWa') { const w = el('waInput').value.replace(/\D/g, ''); if (w.length < 10) { dlgAlert('Informe o número completo, com país e DDD (ex.: 5584999999999).'); return; } AD.contact = { whatsapp: w }; saveAD(); applyAD(); dlgAlert('WhatsApp salvo. Para os clientes verem, baixe o catalogo.json e publique.'); }
+  else if (a === 'testAi') {
+    (async () => {
+      const out = el('aiTestOut'), ep = el('aiInput').value.trim() || AI_ENDPOINT;
+      if (!ep) { out.textContent = 'Nenhum endereço de IA configurado.'; return; }
+      out.textContent = 'Testando…';
+      try {
+        const r = await fetch(ep, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: '{}' });
+        out.textContent = r.status === 400 ? '✅ O Worker respondeu e aceita este site (' + location.origin + '). Pode enviar fotos.' : '⚠️ O Worker respondeu com o código ' + r.status + (r.status === 502 ? ' — confira o binding “AI” e se o código do ai-worker-cloudflare.js foi publicado.' : '.');
+      } catch (e) {
+        out.textContent = '❌ Não consegui falar com o Worker. Este site está em ' + location.origin + ' e o ALLOWED_ORIGIN do Worker precisa ser exatamente esse endereço. Abra ' + ep + ' numa aba: deve aparecer “forbidden”; se aparecer “Hello World”, o código não foi publicado (falta o Deploy).';
+      }
+    })();
+  }
   else if (a === 'saveAi') { const u = el('aiInput').value.trim(); if (u && !/^https:\/\//.test(u)) { dlgAlert('O endereço precisa começar com https://'); return; } AD.ai = { endpoint: u, off: !u }; saveAD(); applyAD(); dlgAlert(u ? 'IA ligada. Baixe o catalogo.json e publique para valer para os clientes.' : 'IA desligada.'); }
   else if (a === 'savePin') { const p = el('newPin').value.trim(); if (p) { AD.pin = p; saveAD(); dlgAlert('PIN atualizado.'); } }
   else if (a === 'export') { const d = { showPrices: AD.showPrices, models: AD.models, custom: AD.custom, hidden: AD.hidden, rename: AD.rename, contact: AD.contact, ai: AD.ai }; const u = URL.createObjectURL(new Blob([JSON.stringify(d)], { type: 'application/json' })); const l = document.createElement('a'); l.href = u; l.download = 'catalogo.json'; l.click(); }
